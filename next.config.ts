@@ -20,6 +20,12 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   allowedDevOrigins: ["192.168.1.14"],
   poweredByHeader: false,
+  async redirects() {
+    return [
+      { source: "/case-studies/index.html", destination: "/case-studies", permanent: true },
+      { source: "/case-studies/:slug.html", destination: "/case-studies/:slug", permanent: true },
+    ];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

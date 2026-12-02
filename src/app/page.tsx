@@ -7,6 +7,7 @@ export const metadata = pageMetadata(
 );
 
 import Image from "next/image";
+import Link from "next/link";
 import { ResumeDownloadLink } from "./components/portfolio-interactions";
 import { TerminalJourney } from "./components/terminal-journey";
 import { FlowMotion } from "./components/flow-motion";
@@ -40,24 +41,24 @@ const aboutInfo = [
   { label: "Domain:", value: "Financial & Healthcare" },
   {
     label: "Other Tools:",
-    value: "Python, Bash, Docker, Kubernetes, Terraform, Git",
+    value: "Python, Bash, Docker, Terraform, Git · Kubernetes (working knowledge)",
   },
   { label: "Interest:", value: "Cloud Architecture, Open Source, Automation" },
 ];
 
 const toolGroups = [
-  { category: "Cloud infrastructure", tools: ["AWS", "Azure", "EC2", "S3", "VPC", "IAM", "Lambda"] },
+  { category: "Cloud infrastructure", tools: ["AWS", "EC2", "S3", "VPC", "IAM", "Lambda"] },
   { category: "Infrastructure as code", tools: ["Terraform", "AWS CDK", "CloudFormation"] },
   { category: "CI/CD automation", tools: ["GitHub Actions", "Jenkins", "Git"] },
-  { category: "Containers & orchestration", tools: ["Docker", "Kubernetes", "ECS"] },
+  { category: "Containers & orchestration", tools: ["Docker", "ECS"] },
   { category: "Monitoring & observability", tools: ["CloudWatch", "Datadog", "BetterStack"] },
   { category: "Scripting & security", tools: ["Python", "Bash", "PowerShell", "SonarQube"] },
 ];
 
 const services = [
   {
-    title: "AWS & Azure cloud infrastructure",
-    description: "Cloud infrastructure support for AWS and Azure, with scope agreed around your environment. My AWS work includes reusable Terraform modules, IAM access controls, and VPC segmentation.",
+    title: "AWS cloud infrastructure",
+    description: "Cloud infrastructure support on AWS, with scope agreed around your environment. Familiar with Azure; scope agreed per engagement. My AWS work includes reusable Terraform modules, IAM access controls, and VPC segmentation.",
     deliverables: "Infrastructure code, reusable modules, and provisioning documentation.",
     evidence: "Based on my AWS infrastructure and remote automation engagements.",
   },
@@ -89,7 +90,7 @@ const projects = [
     tags: ["AWS", "ECS", "Terraform", "CI/CD", "Observability"],
     image: "/images/aws-architecture-preview.png",
     imageAlt: "Detailed AWS development, deployment, orchestration, and monitoring architecture.",
-    href: "/case-studies/aws-architecture.html",
+    href: "/case-studies/aws-architecture",
   },
   {
     category: "DevSecOps",
@@ -99,7 +100,7 @@ const projects = [
     tags: ["SonarQube", "GitHub Enterprise", "Python", "Bash", "SAST"],
     image: "/images/projects/security-assessment.svg",
     imageAlt: "Scan server, repositories cloned on the server, scan command, Sonar scan, and results visible in the SonarQube dashboard.",
-    href: "/case-studies/centralized-security-assessment.html",
+    href: "/case-studies/centralized-security-assessment",
   },
   {
     category: "Cloud Architecture",
@@ -108,7 +109,7 @@ const projects = [
       "Designed multi-region AWS infrastructure around high availability, intelligent routing, recovery, and resilience.",
     tags: ["Global Accelerator", "Route 53", "CloudWatch", "IaC"],
     image: "/images/projects/multi-region-aws.svg",
-    href: "/case-studies/multi-region-aws-platform.html",
+    href: "/case-studies/multi-region-aws-platform",
     imageAlt: "Requests flow through AWS routing to the US region or through the recovery route to Europe.",
   },
   {
@@ -118,7 +119,7 @@ const projects = [
       "Built reusable Terraform modules and CloudFormation patterns for consistent, repeatable infrastructure provisioning.",
     tags: ["Terraform", "CloudFormation", "AWS CDK", "Git"],
     image: "/images/projects/infrastructure-automation.svg",
-    href: "/case-studies/reusable-infrastructure-automation.html",
+    href: "/case-studies/reusable-infrastructure-automation",
     imageAlt: "Reusable infrastructure modules flow through resource provisioning to development, staging, and production environments.",
   },
   {
@@ -126,9 +127,9 @@ const projects = [
     title: "Containerized Application Delivery",
     description:
       "Containerized legacy applications and automated microservice delivery through QA, UAT, and production.",
-    tags: ["Docker", "Jenkins", "GitHub Actions", "Kubernetes"],
+    tags: ["Docker", "Jenkins", "GitHub Actions", "Amazon ECS"],
     image: "/images/projects/container-delivery.svg",
-    href: "/case-studies/containerized-application-delivery.html",
+    href: "/case-studies/containerized-application-delivery",
     imageAlt: "Source flows through a Docker build, validation, and deployment to QA, UAT, or production.",
   },
 ];
@@ -242,7 +243,7 @@ export default function Home() {
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <a className="hero-cta-btn is-filled inline-flex items-center" href={profile.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a>
-                <a className="hero-cta-btn inline-flex items-center" href="/case-studies/centralized-security-assessment.html">View case study</a>
+                <Link className="hero-cta-btn inline-flex items-center" href="/case-studies/centralized-security-assessment">View case study</Link>
               </div>
             </div>
             <aside className="hero-services-panel relative z-10" aria-labelledby="hero-services-title" data-flow-reveal>
