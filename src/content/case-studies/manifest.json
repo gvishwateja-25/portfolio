@@ -1,0 +1,32 @@
+[
+  {
+    "slug": "aws-architecture",
+    "title": "AWS ECS Platform | Vishwateja Gorumanthula",
+    "description": "Terraform-managed AWS ECS development platform with GitHub Actions, CodeDeploy blue/green orchestration, and centralized observability."
+  },
+  {
+    "slug": "centralized-security-assessment",
+    "title": "Centralized Repository Security Assessment | Case Study",
+    "description": "A freelance DevSecOps case study covering GitHub Enterprise inventory, SonarQube scan automation, execution tracking, and repository exceptions."
+  },
+  {
+    "slug": "containerized-application-delivery",
+    "title": "Containerized Application Delivery | Vishwateja Gorumanthula",
+    "description": "Containerizing legacy applications and automating application delivery across QA, UAT, and production."
+  },
+  {
+    "slug": "index",
+    "title": "Project Case Studies | Vishwateja Gorumanthula",
+    "description": "Explore Vishwateja Gorumanthula’s DevOps work: SonarQube assessment automation, multi-region AWS design, reusable infrastructure, and container delivery."
+  },
+  {
+    "slug": "multi-region-aws-platform",
+    "title": "Multi-Region AWS Platform | Vishwateja Gorumanthula",
+    "description": "Designing multi-region AWS infrastructure around high availability, routing, recovery, and resilience."
+  },
+  {
+    "slug": "reusable-infrastructure-automation",
+    "title": "Reusable Infrastructure Automation | Vishwateja Gorumanthula",
+    "description": "Building reusable Terraform modules and CloudFormation patterns for repeatable infrastructure provisioning."
+  }
+]

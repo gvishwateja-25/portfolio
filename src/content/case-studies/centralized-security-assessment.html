@@ -1,0 +1,106 @@
+<div class="top"><a class="portfolio-brand" href="/#home" aria-label="Vishwateja Gorumanthula home"><img class="portfolio-avatar" src="/images/avatar-96.jpg" alt="" width="44" height="44" /><span class="portfolio-brand-name"><span>Vishwateja</span><span>Gorumanthula</span></span></a><a href="/case-studies">All case studies</a><span>ENGINEERING CASE STUDY</span><span class="pill">Sep – Nov 2026</span></div>
+<nav class="case-nav" aria-label="Project case studies"><strong>Explore project case studies</strong><ul><li><a href="/case-studies/centralized-security-assessment" aria-current="page">SonarQube Security Assessment</a></li><li><a href="/case-studies/multi-region-aws-platform">Multi-Region AWS Platform</a></li><li><a href="/case-studies/reusable-infrastructure-automation">Reusable Infrastructure Automation</a></li><li><a href="/case-studies/containerized-application-delivery">Containerized Application Delivery</a></li><li><a href="/case-studies/aws-architecture">AWS Architecture</a></li></ul></nav>
+  <header class="hero">
+    <div class="eyebrow">DevSecOps · Security Automation · Repository Scale</div>
+    <h1>Centralized Source-Code Security Assessment</h1>
+    <p class="lead">Building a repeatable SonarQube scanning workflow across hundreds of GitHub Enterprise repositories—automating discovery, inventory, cloning, scanning, and result tracking.</p>
+    <div class="meta"><span>Confidential client · Freelance engagement</span><span>Role: DevOps / Security Automation</span><span>SonarQube</span><span>GitHub Enterprise</span><span>Python · Bash · Linux</span></div>
+  </header>
+
+  <section aria-labelledby="engagement-summary-title">
+    <div class="card engagement-summary">
+      <div class="eyebrow">Featured freelance engagement</div>
+      <h2 id="engagement-summary-title">SonarQube scanning at repository scale</h2>
+      <p>A centralized assessment workflow for a confidential client: GitHub Enterprise discovery, repository inventory, scan automation, and exception tracking.</p>
+      <p><strong>My contribution:</strong> Python and Bash automation for discovery, cloning, standardized scan setup, and outcome logging.</p>
+      <p><strong>Reported execution:</strong> 445 repositories in scope, with 444 successful scans. One repository remained pending retry.</p>
+      <p class="note">These figures describe scanner execution, not vulnerability clearance or remediation.</p>
+    </div>
+  </section>
+
+  <div class="metrics">
+    <div class="metric"><strong>445</strong><span>Repositories in reported scan scope</span></div>
+    <div class="metric"><strong>444</strong><span>Successful scans reported</span></div>
+    <div class="metric"><strong>427 / 620</strong><span>Active repositories identified in organizations</span></div>
+    <div class="metric"><strong>99.78%</strong><span>Reported scan execution success rate</span></div>
+  </div>
+
+  <section>
+    <h2>The problem</h2>
+    <p>Hundreds of repositories were hosted across GitHub Enterprise. Assessing them one at a time would create repetitive manual work, inconsistent project setup, and limited visibility into overall coverage. The challenge was to create a controlled, repeatable process that could scan repositories at scale while tracking exceptions.</p>
+    <div class="grid3">
+      <div class="card"><h3>Scale & discovery</h3><p>Find repositories, distinguish active from archived or inactive projects, and establish a reliable scope.</p></div>
+      <div class="card"><h3>Repeatable execution</h3><p>Standardize cloning, project identification, scanner configuration, and execution across repositories.</p></div>
+      <div class="card"><h3>Operational visibility</h3><p>Track outcomes centrally, identify failures, and make exceptions actionable rather than invisible.</p></div>
+    </div>
+  </section>
+  <section>
+    <h2>Workflow architecture</h2>
+    <p>Repositories were cloned onto the scan server. A command run on that server started the Sonar scan, and the scan results were then visible in the SonarQube dashboard.</p>
+    <div class="flow">
+      <div class="step"><small>01 · Server</small><b>Scan server</b><span>Linux host used for the assessment</span></div>
+      <div class="step"><small>02 · Clone</small><b>Repositories on server</b><span>Clone GitHub Enterprise repositories onto the scan host</span></div>
+      <div class="step"><small>03 · Execute</small><b>Run scan command</b><span>Start scanning from the server</span></div>
+      <div class="step"><small>04 · Analyze</small><b>Sonar scan</b><span>Execute source-code analysis</span></div>
+      <div class="step"><small>05 · View</small><b>SonarQube dashboard</b><span>View the scan results in SonarQube</span></div>
+    </div>
+  </section>
+  <section>
+    <h2>Implementation</h2>
+    <div class="grid2">
+      <div class="card"><h3>Repository discovery & inventory</h3><ul><li>Collected repository metadata from GitHub Enterprise.</li><li>Identified archived and active repositories.</li><li>Created structured inventory data for tracking and filtering.</li><li>Catalogued languages and build files to inform scan handling.</li></ul></div>
+      <div class="card"><h3>Automation & scan orchestration</h3><ul><li>Automated repository cloning and local organization.</li><li>Standardized SonarQube project keys and names.</li><li>Used source-focused scanning to reduce build dependency for the broad initial assessment.</li><li>Designed controlled batch execution and status logging.</li></ul></div>
+      <div class="card"><h3>Execution environment</h3><ul><li>Prepared a centralized Linux-based scan workspace.</li><li>Separated scripts, configuration, repositories, reports, and logs.</li><li>Addressed SSH access and GitHub Enterprise connectivity.</li><li>Worked toward persistent execution independent of an interactive SSH session.</li></ul></div>
+      <div class="card"><h3>Failure handling</h3><ul><li>Recorded scan outcomes for follow-up.</li><li>Investigated repository-specific failures.</li><li>Identified unusually large repositories for special handling.</li><li>Planned retries for failed or incomplete scans.</li></ul></div>
+    </div>
+  </section>
+  <section>
+    <h2>Repository landscape</h2>
+    <div class="grid2">
+      <div class="card"><h3>Organizations</h3><p><strong>620</strong> repositories identified, with <strong>427</strong> classified as active and selected for cloning based on the reported activity criteria.</p></div>
+      <div class="card"><h3>Language inventory</h3><p>Inventory identified <strong>324 Java</strong> repositories and <strong>68 JavaScript</strong> repositories among the reported language categories. Additional languages/categories were also present.</p></div>
+    </div>
+  </section>
+  <section>
+    <h2>Challenges & engineering decisions</h2>
+    <div class="grid2">
+      <div class="card"><h3>GitHub Enterprise connectivity</h3><p>Resolved hostname/DNS connectivity problems and established SSH access between the scan environment and GitHub Enterprise to enable repository operations.</p></div>
+      <div class="card"><h3>Large repository exception</h3><p>A remaining documentation-heavy repository was reported at approximately 7.8 GB and 190,000 files. It required separate investigation due to its size and scan failure.</p></div>
+      <div class="card"><h3>Controlled concurrency</h3><p>Planned scan batches rather than launching all repositories concurrently, helping limit resource contention on the execution host and SonarQube.</p></div>
+      <div class="card"><h3>Source-focused scan scope</h3><p>Prioritized broad source analysis without requiring every repository to complete a full application build, while recognizing that build-aware analysis can provide deeper results for some codebases.</p></div>
+    </div>
+  </section>
+  <section>
+    <h2>Reported results</h2>
+    <div class="card result">
+      <p><strong>445 repositories</strong> were included in the reported combined scanning scope.</p>
+      <p>The initial inventory identified 620 repositories in one GitHub Enterprise organization, of which 427 were classified as active. The reported combined scan scope of 445 also included existing pilot repositories from a second organization. The difference of 18 has not yet been fully reconciled against the scan inventory; uniqueness and repeat scans have not been confirmed.</p>
+      <p><strong>444 scans succeeded</strong>, with one repository pending retry.</p>
+      <p><strong>427 active repositories</strong> were identified from the 620 repositories in organizations and cloned for the assessment.</p>
+      <p>The resulting workflow provided a repeatable process for repository discovery, scanning, status tracking, and failure follow-up.</p>
+    </div>
+    <p class="note">Scan success indicates successful scanner execution; it does not mean the repositories were vulnerability-free, remediated, or passed a security quality gate. Security findings and remediation metrics are not included here because they have not been confirmed.</p>
+  </section>
+  <section>
+    <h2>Technology stack</h2>
+    <div class="tech"><span>SonarQube</span><span>GitHub Enterprise</span><span>Python</span><span>Bash</span><span>Linux / RHEL</span><span>Git</span><span>SSH</span><span>CSV</span><span>Repository automation</span><span>SAST</span></div>
+  </section>
+  <section aria-labelledby="project-inquiry-title">
+    <div class="card">
+      <h2 id="project-inquiry-title">Need a repeatable repository assessment workflow?</h2>
+      <p>I can help with repository inventory, SonarQube scan automation, execution tracking, and exception handling. Share your repository landscape, current tooling, and target timeline so we can discuss an appropriate scope.</p>
+      <p><a href="/#contact">Discuss your DevSecOps project</a> · <a href="/#services">Explore my DevOps services</a></p>
+    </div>
+  </section>
+  <section>
+    <h2>What this demonstrates</h2>
+    <div class="grid3">
+      <div class="card"><h3>Automation at scale</h3><p>Turning a manual repository-by-repository activity into a repeatable workflow.</p></div>
+      <div class="card"><h3>DevSecOps implementation</h3><p>Integrating source-code security assessment into a centralized engineering process.</p></div>
+      <div class="card"><h3>Operational problem solving</h3><p>Handling access, connectivity, scale, execution management, and scan exceptions.</p></div>
+    </div>
+  </section>
+  <footer>
+    <p>Sanitized case study. Organization names, repository names, internal endpoints, credentials, source code, and confidential scan findings are intentionally omitted.</p>
+    <p>Metrics reflect project status as reported during the engagement period. A successful scan is not the same as remediated or cleared findings.</p>
+  </footer>
