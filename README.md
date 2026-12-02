@@ -20,7 +20,9 @@ node --test tests/production-metadata.test.mjs
 - `src/app/layout.tsx` - metadata base URL and service JSON-LD.
 - `src/app/site-metadata.ts` - shared page metadata and Open Graph/Twitter cards.
 - `src/app/robots.ts`, `src/app/sitemap.ts` - crawler files, generated at build time.
-- `public/case-studies/*.html` - static case-study pages (planned: move into the app router).
+- `src/app/case-studies/` - app-router case-study pages, metadata, and scoped styles.
+- `src/content/case-studies/` - generated HTML fragments and page manifest.
+- `public/case-studies/` - retained migration inputs; legacy HTML URLs redirect to app-router pages. See `MIGRATION.md` before editing case studies.
 - `next.config.ts` - security headers (CSP is Report-Only until tightened).
 - `scripts/prune-unused-assets.sh` - reports image cleanup candidates; dry run by default. Review references before using `--delete`.
 

@@ -1,10 +1,12 @@
 import assert from "node:assert/strict";
-import { readFile, readdir } from "node:fs/promises";
+import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 // Run after npm run build to check what Next.js actually renders.
 const origin = "https://www.vishwateja.in";
 const readBuild = (path) => readFile(new URL(`../.next/${path}`, import.meta.url), "utf8");
+const caseStudies = JSON.parse(await readFile(new URL("../src/content/case-studies/manifest.json", import.meta.url), "utf8"));
+const studyPath = (slug) => slug === "index" ? "/case-studies" : `/case-studies/${slug}`;
 
 test("page metadata retains distinct canonicals and uses the new social image", async () => {
   for (const [file, path] of [["index", "/"], ["certificates", "/certificates"]]) {
@@ -28,13 +30,33 @@ test("page metadata retains distinct canonicals and uses the new social image", 
 
 test("crawler output covers all case studies without fabricated modification dates", async () => {
   const sitemap = await readBuild("server/app/sitemap.xml.body");
-  const caseStudies = await readdir(new URL("../public/case-studies/", import.meta.url));
-  const paths = ["/", "/certificates", ...caseStudies.filter((file) => file.endsWith(".html"))
-    .map((file) => `/case-studies/${file}`)];
+  const paths = ["/", "/certificates", ...caseStudies.map(({ slug }) => studyPath(slug))];
   assert.equal([...sitemap.matchAll(/<loc>/g)].length, paths.length);
   for (const path of paths) assert.ok(sitemap.includes(`<loc>${origin}${path}</loc>`));
   assert.ok(!sitemap.includes("<lastmod>"));
   assert.ok((await readBuild("server/app/robots.txt.body")).includes(`Sitemap: ${origin}/sitemap.xml`));
+});
+
+test("migrated case studies render their own metadata and clean internal links", async () => {
+  for (const { slug, title, description } of caseStudies) {
+    const path = studyPath(slug);
+    const html = await readBuild(`server/app${path}.html`);
+    const escape = (value) => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("'", "&#x27;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+    assert.ok(html.includes(`<title>${escape(title)}</title>`));
+    assert.ok(html.includes(`<meta name="description" content="${escape(description)}"`));
+    assert.ok(html.includes(`<link rel="canonical" href="${origin}${path}"`));
+    assert.ok(html.includes(`<meta property="og:url" content="${origin}${path}"`));
+    assert.ok(html.includes(`<meta property="og:image" content="${origin}/images/og.png"`));
+    assert.ok(!/href="[^\"]*\/case-studies\/[^\"]*\.html/.test(html));
+  }
+  const routes = JSON.parse(await readBuild("routes-manifest.json"));
+  for (const { slug } of caseStudies) {
+    const legacy = `/case-studies/${slug}.html`;
+    const redirect = routes.redirects.find((rule) => new RegExp(rule.regex).test(legacy));
+    assert.ok(redirect, legacy);
+    assert.equal(redirect.statusCode, 308);
+    assert.equal(redirect.destination.replace(":slug", slug), studyPath(slug));
+  }
 });
 
 test("security headers cover application routes and static case studies", async () => {

@@ -5,7 +5,7 @@ import { ThemeToggle } from "./theme-toggle";
 export function SiteHeader({ certificates = false }: { certificates?: boolean }) {
   const home = certificates ? "/" : "";
   const links = [
-    { label: "Case studies", href: "/case-studies/index.html" },
+    { label: "Case studies", href: "/case-studies" },
     { label: "Services", href: `${home}#services` },
     { label: "Work", href: `${home}#projects` },
     { label: "About", href: `${home}#about` },

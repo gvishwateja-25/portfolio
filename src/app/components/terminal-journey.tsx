@@ -78,7 +78,7 @@ const milestones: Milestone[] = [
     orgBadgeText: "CONFIDENTIAL CLIENT",
     cloudFocus: "SonarQube • Python • Repository Automation",
     tierTag: "FREELANCE DEVSECOPS",
-    caseStudyHref: "/case-studies/centralized-security-assessment.html",
+    caseStudyHref: "/case-studies/centralized-security-assessment",
   },
   {
     id: "freelance",
@@ -229,7 +229,8 @@ export function TerminalJourney() {
         "$ skills",
         "-> Core: AWS (EC2, S3, VPC, ECS, ECR, IAM, Route53, WAFv2, CloudWatch)",
         "-> IaC: Terraform, AWS CDK, CloudFormation",
-        "-> CI/CD: GitHub Actions, Jenkins, Docker, Kubernetes",
+        "-> CI/CD: GitHub Actions, Jenkins, Docker",
+        "-> Working knowledge: Kubernetes, Azure",
       ]);
     } else if (cmd === "help") {
       setTerminalLogs((prev) => [
@@ -393,7 +394,7 @@ export function TerminalJourney() {
               Engineer • 7+ Years Enterprise Track Record.
               <br />
               <span className="text-zinc-500">&gt;</span> Architecture: Multi-Region AWS, Terraform IaC,
-              Docker, Kubernetes, Zero-Trust WAFv2, Continuous Delivery.
+              Docker, Zero-Trust WAFv2, Continuous Delivery.
               <br />
               <span className="text-emerald-400">✔</span> System state verified. Initializing
               chronological career stages below:
