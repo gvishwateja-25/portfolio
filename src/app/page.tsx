@@ -55,6 +55,14 @@ const toolGroups = [
   { category: "Scripting & security", tools: ["Python", "Bash", "PowerShell", "SonarQube"] },
 ];
 
+const technicalExposure = [
+  { category: "Machine Learning Infrastructure", description: "Familiarity with ML workload deployment, model training and inference workflows." },
+  { category: "GPU Infrastructure", description: "Basic POC and deployment exposure to GPU-enabled compute infrastructure." },
+  { category: "ML Operations", description: "Understanding of containerized ML workloads, Kubernetes-based deployment and infrastructure monitoring." },
+  { category: "Multi-Cloud Infrastructure", description: "Production experience across AWS, Azure and GCP cloud environments." },
+  { category: "Cloud-Native Technologies", description: "Hands-on experience with Docker, Kubernetes, Terraform and cloud infrastructure automation." },
+];
+
 const services = [
   {
     title: "AWS cloud infrastructure",
@@ -228,7 +236,7 @@ export default function Home() {
         {/* ============ HERO ============ */}
         <section id="home" className="hero-section px-5 py-10 lg:py-12">
           <div className="hero-content mx-auto grid w-full max-w-7xl gap-8 lg:items-start">
-            <div data-flow-reveal>
+            <div>
               <p className="hero-greeting">AWS DevOps Engineer · Remote Freelance</p>
               <h1 className="hero-name mt-4">
                 I build AWS infrastructure and automate deployments.
@@ -246,7 +254,7 @@ export default function Home() {
                 <Link className="hero-cta-btn inline-flex items-center" href="/case-studies/centralized-security-assessment">View case study</Link>
               </div>
             </div>
-            <aside className="hero-services-panel relative z-10" aria-labelledby="hero-services-title" data-flow-reveal>
+            <aside className="hero-services-panel relative z-10" aria-labelledby="hero-services-title">
               <div className="px-3 py-5 sm:px-4 sm:py-6">
                 <h2 id="hero-services-title" className="text-sm font-semibold uppercase tracking-wider text-amber-400">DevOps workflow</h2>
                 <div className="workflow-grid relative mt-4 w-full">
@@ -421,6 +429,14 @@ export default function Home() {
                       </div>
                     ))}
                   </div>
+                </div>
+                <div className="mt-6 rounded-xl border border-white/10 bg-zinc-900/50 p-6">
+                  <h3 className="text-xl font-semibold text-white">Additional Technical Exposure</h3>
+                  <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-6 text-zinc-300">
+                    {technicalExposure.map((skill) => (
+                      <li key={skill.category}><strong className="font-semibold text-white">{skill.category}:</strong> {skill.description}</li>
+                    ))}
+                  </ul>
                 </div>
               </div>
 

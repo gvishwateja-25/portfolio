@@ -15,6 +15,12 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Defer layout and paint below the hero, retaining measured sizes on revisit. */
+.hero-section ~ section {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 900px;
+}
+
 section[id] {
   scroll-margin-top: 80px;
 }
